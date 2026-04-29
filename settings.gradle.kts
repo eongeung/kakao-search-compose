@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "compose"
 include(":app")
+include(":domain")
+include(":data")

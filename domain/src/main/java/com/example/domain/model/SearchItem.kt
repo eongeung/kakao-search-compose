@@ -1,4 +1,4 @@
-package com.example.compose.data.model
+package com.example.domain.model
 
 sealed class SearchItem {
     abstract val thumbnail: String

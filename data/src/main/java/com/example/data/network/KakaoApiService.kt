@@ -1,7 +1,7 @@
-package com.example.compose.data.network
+package com.example.data.network
 
-import com.example.compose.data.model.ImageSearchResponse
-import com.example.compose.data.model.VideoSearchResponse
+import com.example.data.model.ImageSearchResponse
+import com.example.data.model.VideoSearchResponse
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Query

@@ -39,17 +39,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.compose.data.model.SearchItem
-import com.example.compose.ui.viewmodel.SearchViewModel
+import com.example.domain.model.SearchItem
 
 @Composable
 fun DetailScreen(
-    viewModel: SearchViewModel,
-    index: Int,
+    item: SearchItem?,
     onBack: () -> Unit
 ) {
-    val item = viewModel.getItem(index)
-
     Column(
         modifier = Modifier
             .fillMaxSize()

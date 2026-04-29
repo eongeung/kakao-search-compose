@@ -1,15 +1,18 @@
 package com.example.compose.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.compose.data.model.SearchItem
-import com.example.compose.data.repository.SearchRepository
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.repository.SearchRepositoryImpl
+import com.example.domain.model.SearchItem
+import com.example.domain.usecase.SearchUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class SearchViewModel : ViewModel() {
-    private val repository = SearchRepository()
+class SearchViewModel(private val searchUseCase: SearchUseCase) : ViewModel() {
 
     private val _searchResults = MutableStateFlow<List<SearchItem>>(emptyList())
     val searchResults: StateFlow<List<SearchItem>> = _searchResults
@@ -26,7 +29,7 @@ class SearchViewModel : ViewModel() {
             _isLoading.value = true
             _error.value = null
             try {
-                _searchResults.value = repository.search(query)
+                _searchResults.value = searchUseCase(query)
             } catch (e: Exception) {
                 _error.value = e.message ?: "알 수 없는 오류"
             } finally {
@@ -35,5 +38,11 @@ class SearchViewModel : ViewModel() {
         }
     }
 
-    fun getItem(index: Int): SearchItem? = _searchResults.value.getOrNull(index)
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                SearchViewModel(SearchUseCase(SearchRepositoryImpl()))
+            }
+        }
+    }
 }

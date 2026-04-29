@@ -1,6 +1,8 @@
 package com.example.compose.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -14,7 +16,8 @@ import com.example.compose.ui.viewmodel.SearchViewModel
 @Composable
 fun NavGraph() {
     val navController = rememberNavController()
-    val viewModel: SearchViewModel = viewModel()
+    val viewModel: SearchViewModel = viewModel(factory = SearchViewModel.Factory)
+    val searchResults by viewModel.searchResults.collectAsState()
 
     NavHost(navController = navController, startDestination = "search") {
         composable("search") {
@@ -29,8 +32,7 @@ fun NavGraph() {
         ) { backStackEntry ->
             val index = backStackEntry.arguments?.getInt("index") ?: 0
             DetailScreen(
-                viewModel = viewModel,
-                index = index,
+                item = searchResults.getOrNull(index),
                 onBack = { navController.popBackStack() }
             )
         }

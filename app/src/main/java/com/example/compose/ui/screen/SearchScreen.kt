@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
-import com.example.compose.data.model.SearchItem
+import com.example.domain.model.SearchItem
 import com.example.compose.ui.viewmodel.SearchViewModel
 
 private data class DefaultTribe(
